@@ -8321,34 +8321,26 @@ const lugs=(P,pts)=>pts.map(([x,y,z])=>slab(P,x-.3,y-1.2,x+.3,y+1.2,z,3,'mg',{cr
 /* ---------------- 28BYJ-48 ---------------- */
 const SHAFT=[0,8];                         /* the output shaft sits 8 mm off the can axis */
 function step28(){
-  const pts=[];for(const x of [-18,34])for(const y of [-16,16])for(const z of [0,32])pts.push([x,y,z]);
+  const pts=[];for(const x of [-18,34])for(const y of [-30,16])for(const z of [0,32])pts.push([x,y,z]);
   const stat=P=>{
     let s='';
     /* the can: steel, 28 mm across, 17 high, with a seam, a rear bump for the wires and the crimp tabs */
     s+=cyl(P,0,0,14,0,17,'mm',{tone:'mid',steps:40,bevel:.3});
-    s+=ln(K.ring(0,0,14,8.6,P,40),'faint')+ln(K.ring(0,0,14,2.2,P,40),'faint');
-    s+=ln(K.knurl(0,0,14,2.2,8.6,44,P,.5),'faint');
-    s+=slab(P,10,-4.5,17.4,4.5,2.2,7,'mm',{tone:'mid',r:1.2,bevel:.3});               /* wire exit boss on the +x side */
-    s+=ln(K.rise([17.4,0],2.6,8.6,P),'faint');
+    s+=slab(P,-7.3,-17.6,7.3,-12,1.5,15,'mm',{tone:'mid',r:1.2,bevel:.3});            /* wire housing, 14.6 wide, on the side away from the shaft */
     /* the mounting plate with its two ears and holes */
     s+=slab(P,-20.8,-3.6,20.8,3.6,17,1.1,'mm',{tone:'mid',r:3.6,steps:8,bevel:.2});
     s+=slab(P,-14,-14,14,14,17,1.1,'mm',{r:14,steps:40,bevel:.2});
     const holes=[[-17.5,0],[17.5,0]];
     s+=ln(holes.map(([x,y])=>ring(P,x,y,2.1,18.1)).join(''),'mid')+dt(holes.map(([x,y])=>I(P,x,y,18.1)),1.1,'hi');
     for(const [x,y] of holes)s+=ln(ring(P,x,y,2.9,18.1),'faint');
-    /* gearbox cover (dark plastic) with its ribs and the label */
-    s+=cyl(P,0,0,12.6,18.1,2.2,'mb',{tone:'mid',steps:40,bevel:.3});
-    s+=ln(ring(P,0,0,10.4,20.3),'faint')+ln(ring(P,0,0,6.2,20.3),'faint');
-    s+=ln(Array.from({length:6},(_,i)=>{const a=i*Math.PI/3+.3;return K.lineOnTop([10.4*Math.cos(a),10.4*Math.sin(a)],[12.2*Math.cos(a),12.2*Math.sin(a)],20.3,P)}).join(''),'faint');
-    s+=tx(P,-10.5,-2.6,20.3,'28BYJ-48',1.9,'mid')+tx(P,-10.5,.6,20.3,'DC 5V',1.5,'lo');
-    /* output boss and the splined shaft with two flats */
-    s+=cyl(P,SHAFT[0],SHAFT[1],4.6,20.3,3.2,'mm',{tone:'mid',steps:24,bevel:.2});
-    s+=ln(ring(P,SHAFT[0],SHAFT[1],3.3,23.5),'faint');
-    s+=cyl(P,SHAFT[0],SHAFT[1],2.5,23.5,6.4,'mm',{tone:'hi',steps:20});
-    /* the five wires and the white XH socket */
-    const a=[17.4,0,5.4],cols=['wb','wp','wy','wo','wr'];
+    /* flat steel top: no cover, just the 9 mm boss around the shaft and the shaft itself (5 mm round, 10 mm long, two flats 3 mm apart) */
+    s+=tx(P,-10.5,-6.4,18.2,'28BYJ-48',1.7,'mid');
+    s+=cyl(P,SHAFT[0],SHAFT[1],4.5,18.1,1.5,'mm',{tone:'mid',steps:28,bevel:.2});
+    s+=cyl(P,SHAFT[0],SHAFT[1],2.5,19.6,4.1,'mm',{tone:'hi',steps:20});
+    /* the five wires leave the housing on the far side from the shaft */
+    const a=[0,-17.6,6],cols=['wb','wp','wy','wo','wr'];
     const tips=[];
-    cols.forEach((c,i)=>{const dy=(i-2)*.9,e=[27+dy*.3,dy*3.4+1.2,1.6+i*.1];s+=wire(P,bez([a[0],dy,a[2]],[21,dy*1.2,5],[24,dy*2.4,3.4],e),c);tips.push(I(P,e[0],e[1],e[2]))});
+    cols.forEach((c,i)=>{const dx=(i-2)*1.1,e=[dx*3.2,-29.5-i*.15,1.6+i*.1];s+=wire(P,bez([dx,a[1],a[2]],[dx*1.1,-21,5],[dx*2.4,-25,3.4],e),c);tips.push(I(P,e[0],e[1],e[2]))});
     s+=dt(tips,.9,'hi');
     return s;
   };
@@ -12926,15 +12918,16 @@ const BENCH={
     o+=f.box(9,-13,13,-9,1.6,3.8,'#15161a');o+=f.pins(30,-13.4,5,'u',1.6,8);
     o+=f.top(26,6,1.7,'ULN2003',1.9,'hi');
     o+=f.box(35,-7,38,3,1.6,4,'#16171a');
-    /* the motor */
-    o+=f.zc(-14,0,14,0,19,'#b9bdc4',{spec:.55,n:36});
-    o+=f.zc(-14,0,14.1,0,.3,'#8d8f95',{n:36});
-    o+=f.box(-17.5,-17.5,-10.5,17.5,15,16,'#b9bdc4',{tone:'lo',r:2});
-    for(const sg of [-1,1])o+=f.zc(-14,sg*17.5,2,16,16.1,'#07080a',{n:10});
-    o+=f.zc(-14,0,4.5,19,21.5,'#b9bdc4',{n:20,spec:.5});
-    o+=f.zc(-14,2.2,2.5,21.5,31,'#c9ccd1',{n:12,spec:.6});
-    o+=f.box(-14-2.5,5.4,-14+2.5,6.6,21.5,31,'#c9ccd1');
-    o+=f.box(-3,-4,1.5,4,3,10,'#2a64b8',{tone:'lo'});
+    /* the motor: 28 mm steel can, ears 35 mm between holes, 9 mm boss, 5 mm shaft with two flats sitting 8 mm off axis, blue wire housing on the far side */
+    const sx=-14-8;
+    o+=f.zc(-14,0,14,0,18,'#b9bdc4',{spec:.55,n:40});
+    o+=f.zc(-14,0,14.1,0,.3,'#8d8f95',{n:40});
+    o+=f.box(-17.5,-21,-10.5,21,17.2,18,'#b9bdc4',{tone:'lo',r:3.5});
+    for(const sg of [-1,1])o+=f.zc(-14,sg*17.5,2.1,17.2,18.05,'#07080a',{n:12});
+    o+=f.zc(sx,0,4.5,18,19.5,'#b9bdc4',{n:28,spec:.5});
+    o+=f.zc(sx,0,2.5,19.5,23.2,'#c9ccd1',{n:16,spec:.6});
+    o+=f.box(sx-1.5,-2.3,sx+1.5,2.3,23.2,29.5,'#c9ccd1',{tone:'lo'});
+    o+=f.box(-1,-7.3,4.6,7.3,1.5,16.5,'#2a64b8',{tone:'lo',r:1});
     o+=f.face(-14,14.1,6,'28BYJ-48',2.8,'lo');
     return [o];
   },
