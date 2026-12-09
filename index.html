@@ -2512,6 +2512,30 @@ main .btn.danger,main .btn.stop{background:var(--fail);color:#fff}
 .pj-tile,.gloss,.stage{border:0}
 .pj-tile,.gloss{background:var(--surface)}
 .pj-h,.pj-body h3,.pj-body h4{font-weight:500}
+
+/* ---------- picker: heading, arrows, glow and the help box fit the light page ---------- */
+.bpd-head h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--fg)}
+.bpd-arena::before{display:none}
+.bpd-nav{border:0;background:var(--surface);color:var(--fg)}
+@media (hover:hover) and (pointer:fine){.bpd-nav:hover{background:var(--hover)}}
+.bp-help{border:0;background:var(--surface);border-radius:var(--r-md)}
+.bp-help>summary{font-weight:500;text-transform:lowercase}
+
+/* ---------- ESP boards only: the real thing in dark ink (black PCB, steel shield, gold pins) on the light page ---------- */
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc{--anatomy-paper:#1b1d22;--anatomy-shade-0:#101216;--anatomy-shade-1:#14161a;--anatomy-shade-2:#181b20;--anatomy-shade-3:#1d2026;--anatomy-top:#22262d;
+  --anatomy-hi:#e6e3da;--anatomy-mid:#a9a69c;--anatomy-lo:#6d6b64;--anatomy-faint:#3a3c42;--anatomy-lit:#fff;--anatomy-dot:#e6e3da;--anatomy-weight:.7px}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .mp{--anatomy-paper:#14171c;--anatomy-shade-0:#0b0d10;--anatomy-shade-1:#0f1216;--anatomy-shade-2:#13171c;--anatomy-shade-3:#191e25;--anatomy-top:#1f252d}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .mm{--anatomy-paper:#a9adb2;--anatomy-shade-0:#6d7176;--anatomy-shade-1:#85898e;--anatomy-shade-2:#9fa3a8;--anatomy-shade-3:#bfc3c7;--anatomy-top:#dfe2e5}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .mk{--anatomy-paper:#0a0a0b;--anatomy-shade-0:#060607;--anatomy-shade-1:#09090a;--anatomy-shade-2:#0d0d0f;--anatomy-shade-3:#121215;--anatomy-top:#19191d}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .mg{--anatomy-paper:#c9a24d;--anatomy-shade-0:#8d6f2e;--anatomy-shade-1:#a8863a;--anatomy-shade-2:#c4a04c;--anatomy-shade-3:#dcbb66;--anatomy-top:#efd592}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .mb{--anatomy-paper:#34332f;--anatomy-shade-0:#25241f;--anatomy-shade-1:#2c2b27;--anatomy-shade-2:#33322e;--anatomy-shade-3:#3b3a35;--anatomy-top:#47453f}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .ml{--anatomy-paper:#8b8d90;--anatomy-shade-0:#5b5d60;--anatomy-shade-1:#707275;--anatomy-shade-2:#86888b;--anatomy-shade-3:#a0a2a5;--anatomy-top:#c3c5c8}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .iso-line.gold{stroke:#d8b877}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .iso-dots circle{fill:var(--anatomy-dot)}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .hm-pl .iso-face-text{paint-order:stroke;stroke:#0c0d10;stroke-width:.6;stroke-linejoin:round;fill:var(--anatomy-hi);font-weight:600}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .hm-holes{stroke:#050506}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .hm-hole{fill:#050506;stroke:#d8b877}
+:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .hm-shadow{fill:rgba(24,24,20,.2)}
 /*DUMECSS:end*/
 </style>
 
