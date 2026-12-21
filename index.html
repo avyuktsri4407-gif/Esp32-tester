@@ -3,7 +3,7 @@
 <title>ESP32 Live Tester: test sensors and modules in your browser</title>
 <meta name="description" content="Test ESP32 sensors, modules and parts in your browser. Pick a part, wire it as shown, and get a live pass or fail reading. No code, no install, no account. Works with Chrome and Edge.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0C0D10">
+<meta name="theme-color" content="#0f3b33">
 <meta name="keywords" content="ESP32 tester, ESP32 sensor test, test I2C sensor, ESP32 component tester, ESP32 web serial, ESP32 module checker, BME280, MPU6050, DHT22, OLED, ESP32 wiring">
 <link rel="canonical" href="https://esp32-live-tester.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0D10'/%3E%3Cpath d='M7 16h5l3-7 4 14 3-7h3' fill='none' stroke='%23D8B877' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -26,13 +26,13 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#ebebe9; --field-hi:#f6f6f4; --surface:#ffffff; --raise:#ffffff; --hover:#ebebe9; --quiet:#d9d9d6;
+  --bg:#e4e9e4; --field-hi:#eef2ee; --surface:#ffffff; --raise:#ffffff; --hover:#dde4de; --quiet:#c9d3cb;
   --grid-lines:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px);
   --grid-fade:radial-gradient(ellipse at 50% 50%,transparent 38%,var(--bg) 100%);
   --gridc:rgba(0,0,0,.05); --grid-size:26px;
-  --hair:#e4e4e1; --hair2:#d9d9d6; --ctl:#86867f;
-  --fg:#000000; --muted:#5c5c5c; --faint:#666666;
-  --accent:#2b44ff; --accent-hi:#1a2bc4; --accent-press:#1f35e6; --on-accent:#ffffff; --accent-soft:#e4e8ff; --accent-line:#2b44ff;
+  --hair:#d6ded7; --hair2:#c9d3cb; --ctl:#7c8a83;
+  --fg:#0d2620; --muted:#4a5c55; --faint:#56665f;
+  --accent:#c8f03c; --accent-hi:#2f6b1c; --accent-press:#b6e02a; --on-accent:#0d2620; --accent-soft:#eef9cf; --accent-line:#7fae12;
   --pass:#00a651; --pass-ink:#00703a; --pass-soft:#dff3e7; --fail:#d92a1c; --fail-soft:#fbe4e1;
   --warn:#fab413; --warn-soft:#fff3d1; --blue:#0071bb;
   --f-disp:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -2262,7 +2262,7 @@ a{color:var(--accent-hi)}
 .hint,.ph .sub,.hero p.lead{font-size:14px;line-height:1.6}
 
 /* ---------- top: three islands on the field ---------- */
-html body header.top{background:linear-gradient(var(--bg) 62%,rgba(235,235,233,0));backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;gap:10px}
+html body header.top{background:linear-gradient(var(--bg) 62%,rgba(228,233,228,0));backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;gap:10px}
 html body header.top .lft,html body header.top .gnav,html body header.top .conn{background:var(--surface);border-radius:16px;padding:4px;gap:2px;height:44px;align-items:center}
 html body header.top .lft{margin-right:0}
 html body header.top .gnav{margin-left:0}
@@ -2427,40 +2427,40 @@ ul.plain li::marker{color:var(--accent)}
 .isoc .ml{--anatomy-paper:#dcdcd7;--anatomy-shade-0:#a7a7a2;--anatomy-shade-1:#b9b9b4;--anatomy-shade-2:#cbcbc6;--anatomy-shade-3:#deded9;--anatomy-top:#f0f0ec}
 .isoc .mw{--anatomy-paper:#d2d2cd;--anatomy-shade-0:#9f9f9a;--anatomy-shade-1:#b0b0ab;--anatomy-shade-2:#c2c2bd;--anatomy-shade-3:#d6d6d1;--anatomy-top:#e9e9e5}
 .hm-svg .hm-shadow{fill:rgba(24,24,20,.13);stroke:none;filter:blur(14px)}
-.isoc .iso-solid[data-lit]>.iso-fill{fill:#2b44ff}
-.isoc .iso-solid[data-lit]>.iso-shade[data-shade="0"]{fill:#1a2bc4}.isoc .iso-solid[data-lit]>.iso-shade[data-shade="1"]{fill:#2236e0}
-.isoc .iso-solid[data-lit]>.iso-shade[data-shade="2"]{fill:#3550ff}.isoc .iso-solid[data-lit]>.iso-shade[data-shade="3"]{fill:#5a70ff}
-.isoc .iso-solid[data-lit]>.iso-top{fill:#8c9cff}
+.isoc .iso-solid[data-lit]>.iso-fill{fill:#c8f03c}
+.isoc .iso-solid[data-lit]>.iso-shade[data-shade="0"]{fill:#97c21c}.isoc .iso-solid[data-lit]>.iso-shade[data-shade="1"]{fill:#acd626}
+.isoc .iso-solid[data-lit]>.iso-shade[data-shade="2"]{fill:#d2f458}.isoc .iso-solid[data-lit]>.iso-shade[data-shade="3"]{fill:#ddf77f}
+.isoc .iso-solid[data-lit]>.iso-top{fill:#ecfbb4}
 .isoc .iso-solid[data-lit]>.iso-edge{stroke:#000}
 .isoc .iso-solid[data-lit]{filter:none}
 .isoc .iso-line.gold{stroke:#a98a45}
-.isoc .iso-line.pinlit{stroke:#2b44ff;stroke-width:2.4px;filter:none}
+.isoc .iso-line.pinlit{stroke:#7fae12;stroke-width:2.4px;filter:none}
 .isoc .iso-dots circle{fill:var(--anatomy-dot)}
 .hm-svg .hm-holes{stroke:#2b2b2b}
 .hm-svg .hm-hole{fill:#2b2b2b;stroke:var(--anatomy-hi)}
 .hm-svg .hm-wire.o{stroke:#1b1b1b}.hm-svg .hm-cab.o{stroke:#1b1b1b}.hm-svg .hm-cab.i{stroke:#8a8a85}
-.hm-svg .hm-wire.lit{filter:none;stroke:#2b44ff}.hm-svg .hm-cab.i.lit{stroke:#2b44ff;filter:none}
+.hm-svg .hm-wire.lit{filter:none;stroke:#7fae12}.hm-svg .hm-cab.i.lit{stroke:#7fae12;filter:none}
 .hm-svg .hm-wire.wr{stroke:#d92a1c}.hm-svg .hm-wire.wg{stroke:#00a651}.hm-svg .hm-wire.wb{stroke:#0071bb}.hm-svg .hm-wire.wy{stroke:#fab413}
 .hm-svg .hm-led.r{fill:#d92a1c}.hm-svg .hm-led.b{fill:#0071bb}
 .hm-svg .hm-scr{fill:#2b2b2b;stroke:#1b1b1b}
 .hm-svg .hm-uil{stroke:#6b6b67}.hm-svg .hm-uib{fill:#8a8a85}
-.hm-svg .hm-trace{stroke:#2b44ff}.hm-svg .hm-pass{fill:#00a651}
+.hm-svg .hm-trace{stroke:#7fae12}.hm-svg .hm-pass{fill:#00a651}
 .isoc .mtw.o{stroke:#1b1b1b}.isoc .mtw.wk{stroke:#1b1b1b}.isoc .mtw.wr{stroke:#d92a1c}.isoc .mtw.wb{stroke:#0071bb}.isoc .mtw.wy{stroke:#fab413}.isoc .mtw.wg{stroke:#00a651}
 .isoc .mtfan{fill:#c4c4bf}.isoc .mthub{fill:#ececE8}
 .isoc .mtv-bg{fill:rgba(255,255,255,.9)}
-.isoc .mtv-w{fill:rgba(43,68,255,.22)}.isoc .mtv-n{stroke:#2b44ff}.isoc .mtv-c{fill:#2b44ff}
+.isoc .mtv-w{fill:rgba(200,240,60,.22)}.isoc .mtv-n{stroke:#7fae12}.isoc .mtv-c{fill:#7fae12}
 .isoc .hm-pl .iso-face-text{stroke:#fff}
 .isoc .bb-holes circle{fill:#b8b8b3}.isoc .bb-sq{fill:#d4d4cf}
 .isoc .bbw-o{stroke:#1b1b1b}.isoc .bbw-e{fill:#1b1b1b}
-.isoc .bb-ring{fill:rgba(43,68,255,.12);stroke:#2b44ff}
+.isoc .bb-ring{fill:rgba(200,240,60,.12);stroke:#7fae12}
 .hm-ln{stroke:var(--accent)}.hm-ring{stroke:var(--accent)}.hm-dot{fill:var(--accent)}
 .hm-plate{color:var(--fg)}
 
 /* ---------- home: the word, the sections, the callout ---------- */
 .hm-big{font:500 clamp(96px,28vw,480px)/.8 var(--f-mono);letter-spacing:-.02em}
-.hm-big span{color:var(--fg)}
+.hm-big span{color:var(--ink)}
 .bpd-big{font:500 200px/.8 var(--f-mono);letter-spacing:-.03em}
-.bpd-big span{background:none;color:var(--fg);-webkit-background-clip:border-box;background-clip:border-box}
+.bpd-big span{background:none;color:var(--ink);-webkit-background-clip:border-box;background-clip:border-box}
 .hm-k{font:400 12px/1 var(--f-body);letter-spacing:.02em;text-transform:lowercase;color:var(--accent-hi)}
 .hm-sec p.hm-cue{font:400 11px var(--f-body);letter-spacing:.02em;text-transform:lowercase;color:var(--faint)}
 .hm-hero h2,.hm-h{font-family:var(--f-disp);font-weight:300;letter-spacing:-.04em}
@@ -2489,13 +2489,13 @@ ul.plain li::marker{color:var(--accent)}
 .cm-s-bench .CodeMirror-cursor{border-left:2px solid var(--fg)}
 .cm-s-bench .CodeMirror-selected,.cm-s-bench.CodeMirror-focused .CodeMirror-selected{background:#ffd9bf}
 .cm-s-bench .CodeMirror-line::selection,.cm-s-bench .CodeMirror-line>span::selection,.cm-s-bench .CodeMirror-line>span>span::selection{background:#ffd9bf}
-.cm-s-bench span.cm-keyword{color:#1a2bc4}
+.cm-s-bench span.cm-keyword{color:#2f6b1c}
 .cm-s-bench span.cm-builtin,.cm-s-bench span.cm-type{color:#0b5f96}
 .cm-s-bench span.cm-string,.cm-s-bench span.cm-string-2{color:#00703a}
 .cm-s-bench span.cm-number,.cm-s-bench span.cm-atom{color:#8a4a00}
 .cm-s-bench span.cm-meta{color:#6a3fb0}
 .cm-s-bench span.cm-comment{color:#6b6b6b}
-.cm-s-bench .CodeMirror-matchingbracket{color:#1a2bc4!important}
+.cm-s-bench .CodeMirror-matchingbracket{color:#2f6b1c!important}
 
 /* ---------- raw feed, console, code under test, display studio ---------- */
 .mon,.con-w,.cut-code,.cut{background:var(--bg);border:0;border-radius:var(--r-md)}
@@ -2550,11 +2550,11 @@ main .btn.danger,main .btn.stop{background:var(--fail);color:#fff}
 /* =====================================================================
    dep_x124: readability, tidy layouts, background art, dark mode
    ===================================================================== */
-:root{--ink:#000;--on-ink:#fff;--on-fail:#fff;--art:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%22640%22 viewBox=%220 0 640 640%22 fill=%22none%22 stroke=%22%23000%22 stroke-opacity=%22.09%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M30 90h34l9-16 14 32 14-32 14 32 14-32 9 16h34%22/%3E%3Ccircle cx=%2230%22 cy=%2290%22 r=%223%22/%3E%3Ccircle cx=%22162%22 cy=%2290%22 r=%223%22/%3E%3Cg transform=%22translate%28300 40%29%22%3E%3Cpath d=%22M0 50h22M22 30v40l28-20zM50 30v40M50 50h22%22/%3E%3Cpath d=%22M34 22l10-10m-4 0h4v4M46 24l10-10m-4 0h4v4%22/%3E%3C/g%3E%3Cg transform=%22translate%28470 30%29%22%3E%3Crect x=%2210%22 y=%2210%22 width=%2264%22 height=%2248%22 rx=%226%22/%3E%3Cpath d=%22M0 20h10M0 34h10M0 48h10M74 20h10M74 34h10M74 48h10M26 10v-8M42 10v-8M58 10v-8M26 58v8M42 58v8M58 58v8%22/%3E%3Cpath d=%22M10 28a6 6 0 0 1 0 12%22/%3E%3C/g%3E%3Cg transform=%22translate%2840 230%29%22%3E%3Cpath d=%22M0 28h30M30 6v44M46 6v44M46 28h30%22/%3E%3C/g%3E%3Cg transform=%22translate%28190 210%29%22%3E%3Crect x=%220%22 y=%2212%22 width=%2286%22 height=%2246%22 rx=%226%22/%3E%3Crect x=%2286%22 y=%2224%22 width=%2214%22 height=%2222%22/%3E%3Ccircle cx=%2262%22 cy=%2235%22 r=%2211%22/%3E%3Ccircle cx=%2262%22 cy=%2235%22 r=%223%22/%3E%3Cpath d=%22M12 12v-8h14v8M34 4v8%22/%3E%3C/g%3E%3Cg transform=%22translate%28370 230%29%22%3E%3Cpath d=%22M0 30h14a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0h14%22/%3E%3C/g%3E%3Cg transform=%22translate%28500 210%29%22%3E%3Crect x=%220%22 y=%220%22 width=%22100%22 height=%2262%22 rx=%225%22/%3E%3Crect x=%228%22 y=%228%22 width=%2238%22 height=%2230%22 rx=%222%22/%3E%3Cpath d=%22M56 12h32M56 22h32M56 32h22%22/%3E%3Cpath d=%22M60 54h6M72 54h6M84 54h6%22/%3E%3C/g%3E%3Cg transform=%22translate%2830 380%29%22%3E%3Cpath d=%22M0 30h46l18-20h40%22/%3E%3Ccircle cx=%220%22 cy=%2230%22 r=%224%22/%3E%3Ccircle cx=%22104%22 cy=%2210%22 r=%224%22/%3E%3Cpath d=%22M46 30l18 20h50%22/%3E%3Ccircle cx=%22114%22 cy=%2250%22 r=%224%22/%3E%3C/g%3E%3Cg transform=%22translate%28220 380%29%22%3E%3Crect x=%220%22 y=%220%22 width=%2296%22 height=%2258%22 rx=%226%22/%3E%3Cpath d=%22M14 0v-9M28 0v-9M42 0v-9M56 0v-9M70 0v-9M84 0v-9M14 58v9M28 58v9M42 58v9M56 58v9M70 58v9M84 58v9%22/%3E%3Cpath d=%22M12 14h40v30H12zM60 14h24M60 28h24M60 42h14%22/%3E%3C/g%3E%3Cg transform=%22translate%28400 370%29%22%3E%3Ccircle cx=%2240%22 cy=%2240%22 r=%2228%22/%3E%3Ccircle cx=%2240%22 cy=%2240%22 r=%226%22/%3E%3Cpath d=%22M40 12v-8M40 68v8M12 40h-8M68 40h8M52 28l16-16%22/%3E%3C/g%3E%3Cg transform=%22translate%28540 380%29%22%3E%3Cpath d=%22M0 0v40M0 20h28M28 6v28M40 12v16%22/%3E%3C/g%3E%3Cg transform=%22translate%2860 520%29%22%3E%3Cpath d=%22M0 20h20l8-16 10 32 10-32 10 32 8-16h20%22/%3E%3C/g%3E%3Cg transform=%22translate%28220 520%29%22%3E%3Cpath d=%22M0 24h70M0 36h70%22/%3E%3Cpath d=%22M70 14l16 22-16 22%22/%3E%3C/g%3E%3Cg transform=%22translate%28370 520%29%22%3E%3Crect width=%2290%22 height=%2252%22 rx=%225%22/%3E%3Cpath d=%22M12 14v24M24 14v24M36 14v24M48 14v24M60 14v24M72 14v24%22 stroke-dasharray=%222 5%22/%3E%3C/g%3E%3Cg transform=%22translate%28520 510%29%22%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%2222%22/%3E%3Cpath d=%22M30 14v16l10 8%22/%3E%3C/g%3E%3Cpath d=%22M320 180v12M314 186h12M610 360v12M604 366h12M170 340v12M164 346h12M600 600v12M594 606h12M10 620v12M4 626h12%22/%3E%3C/svg%3E");--dotc:rgba(0,0,0,.075);--shadow-pop:0 18px 50px -24px rgba(0,0,0,.25)}
+:root{--ink:#0f3b33;--on-ink:#f2f5f1;--on-fail:#fff;--art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22560%22%20height%3D%22560%22%20viewBox%3D%220%200%20560%20560%22%20fill%3D%22none%22%20stroke%3D%22%230f3b33%22%20stroke-opacity%3D%22.085%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M200%2080L240%2080L380%2080L330%20130%22%2F%3E%3Cpath%20d%3D%22M20%20320L60%20320L130%20250%22%2F%3E%3Cpath%20d%3D%22M40%20140L140%2040L120%2060%22%2F%3E%3Cpath%20d%3D%22M60%20140L200%20140L100%20240L200%20240L260%20240%22%2F%3E%3Cpath%20d%3D%22M340%20540L390%20490L350%20530%22%2F%3E%3Cpath%20d%3D%22M60%20360L60%20220L120%20220L20%20320%22%2F%3E%3Cpath%20d%3D%22M400%20120L380%20140L360%20160L340%20180%22%2F%3E%3Cpath%20d%3D%22M120%20300L220%20200L270%20150L370%2050L420%20100%22%2F%3E%3Cpath%20d%3D%22M140%20500L200%20500L300%20600%22%2F%3E%3Cpath%20d%3D%22M320%20300L390%20370L530%20370L510%20390%22%2F%3E%3Cpath%20d%3D%22M260%20100L300%2060L400%2060L380%2080%22%2F%3E%3Cpath%20d%3D%22M360%20500L360%20420L310%20470L240%20540%22%2F%3E%3Cpath%20d%3D%22M500%20280L520%20300L520%20200%22%2F%3E%3Cpath%20d%3D%22M420%2040L420%20-40L420%20-180%22%2F%3E%3Cpath%20d%3D%22M520%20280L520%20180L600%20180L670%20250%22%2F%3E%3Cpath%20d%3D%22M100%20380L200%20380L240%20420%22%2F%3E%3Cpath%20d%3D%22M0%20380L180%20380L260%20300L560%20300%22%2F%3E%3Cpath%20d%3D%22M0%20390L190%20390L270%20310L560%20310%22%2F%3E%3Cpath%20d%3D%22M0%20400L200%20400L280%20320L560%20320%22%2F%3E%3Cpath%20d%3D%22M0%20410L210%20410L290%20330L560%20330%22%2F%3E%3Cpath%20d%3D%22M0%20420L220%20420L300%20340L560%20340%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2280%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22130%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22320%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22250%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22140%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2260%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22140%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22240%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22540%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22530%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22360%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22320%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22120%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22180%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22300%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22100%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22500%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22600%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22300%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22390%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22100%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%2280%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22500%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22540%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22500%22%20cy%3D%22280%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22200%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%2240%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22-180%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22280%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22670%22%20cy%3D%22250%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22380%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22420%22%20r%3D%223.2%22%2F%3E%3Crect%20x%3D%22106%22%20y%3D%22492%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M110.0%20492v-5M110.0%20508v5%22%2F%3E%3Cpath%20d%3D%22M116.6%20492v-5M116.6%20508v5%22%2F%3E%3Cpath%20d%3D%22M123.2%20492v-5M123.2%20508v5%22%2F%3E%3Cpath%20d%3D%22M129.8%20492v-5M129.8%20508v5%22%2F%3E%3Crect%20x%3D%22166%22%20y%3D%22272%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M170.0%20272v-5M170.0%20288v5%22%2F%3E%3Cpath%20d%3D%22M176.6%20272v-5M176.6%20288v5%22%2F%3E%3Cpath%20d%3D%22M183.2%20272v-5M183.2%20288v5%22%2F%3E%3Cpath%20d%3D%22M189.8%20272v-5M189.8%20288v5%22%2F%3E%3Crect%20x%3D%22266%22%20y%3D%22332%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M270.0%20332v-5M270.0%20348v5%22%2F%3E%3Cpath%20d%3D%22M276.6%20332v-5M276.6%20348v5%22%2F%3E%3Cpath%20d%3D%22M283.2%20332v-5M283.2%20348v5%22%2F%3E%3Cpath%20d%3D%22M289.8%20332v-5M289.8%20348v5%22%2F%3E%3Crect%20x%3D%2266%22%20y%3D%22132%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M70.0%20132v-5M70.0%20148v5%22%2F%3E%3Cpath%20d%3D%22M76.6%20132v-5M76.6%20148v5%22%2F%3E%3Cpath%20d%3D%22M83.2%20132v-5M83.2%20148v5%22%2F%3E%3Cpath%20d%3D%22M89.8%20132v-5M89.8%20148v5%22%2F%3E%3Crect%20x%3D%22306%22%20y%3D%22272%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M310.0%20272v-5M310.0%20288v5%22%2F%3E%3Cpath%20d%3D%22M316.6%20272v-5M316.6%20288v5%22%2F%3E%3Cpath%20d%3D%22M323.2%20272v-5M323.2%20288v5%22%2F%3E%3Cpath%20d%3D%22M329.8%20272v-5M329.8%20288v5%22%2F%3E%3Crect%20x%3D%22366%22%20y%3D%22192%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M370.0%20192v-5M370.0%20208v5%22%2F%3E%3Cpath%20d%3D%22M376.6%20192v-5M376.6%20208v5%22%2F%3E%3Cpath%20d%3D%22M383.2%20192v-5M383.2%20208v5%22%2F%3E%3Cpath%20d%3D%22M389.8%20192v-5M389.8%20208v5%22%2F%3E%3C%2Fsvg%3E");--dotc:rgba(15,59,51,.075);--shadow-pop:0 18px 50px -24px rgba(0,0,0,.25)}
 
 /* ---------- background: faint component line art and a dot grid on the field, visible around the islands ---------- */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle,var(--dotc) 1px,transparent 1.3px) 0 0/24px 24px,var(--art) 0 0/640px 640px;
+  background:radial-gradient(circle,var(--dotc) 1px,transparent 1.3px) 0 0/20px 20px,var(--art) 0 0/560px 560px;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px);mask-image:linear-gradient(180deg,transparent 0,#000 120px)}
 body.is-home::before{opacity:.5}
 .layout,#frameNote{position:relative;z-index:1}
@@ -2623,14 +2623,14 @@ html[data-theme="dark"] #bTheme .i-moon{display:none}
 
 /* ---------- dark mode ---------- */
 html[data-theme="dark"]{color-scheme:dark;
-  --bg:#121316;--field-hi:#1a1c20;--surface:#1d1f24;--raise:#23262c;--hover:#2a2d34;--quiet:#3a3d46;--hair:#2a2d34;--hair2:#353841;--ctl:#868992;
-  --fg:#ecebe6;--muted:#aaa9a3;--faint:#9a9993;--accent:#7b8fff;--accent-hi:#a9b8ff;--accent-press:#93a3ff;--on-accent:#0a0d24;--accent-soft:#1c2250;
+  --bg:#0b1613;--field-hi:#12201c;--surface:#14231f;--raise:#1a2c27;--hover:#20342e;--quiet:#2f4740;--hair:#20342e;--hair2:#2b413a;--ctl:#7f948c;
+  --fg:#e6eee9;--muted:#a3b5ad;--faint:#93a69e;--accent:#c8f03c;--accent-hi:#d6f56e;--accent-press:#b6e02a;--on-accent:#0d2620;--accent-soft:#26331a;
   --pass:#2fcf7a;--pass-ink:#66dca0;--pass-soft:#173424;--fail:#ff6a5e;--fail-soft:#3a1b19;--warn:#fab413;--blue:#55b0f0;
-  --ink:#ecebe6;--on-ink:#14161a;--on-fail:#14161a;--art:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%22640%22 viewBox=%220 0 640 640%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.075%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M30 90h34l9-16 14 32 14-32 14 32 14-32 9 16h34%22/%3E%3Ccircle cx=%2230%22 cy=%2290%22 r=%223%22/%3E%3Ccircle cx=%22162%22 cy=%2290%22 r=%223%22/%3E%3Cg transform=%22translate%28300 40%29%22%3E%3Cpath d=%22M0 50h22M22 30v40l28-20zM50 30v40M50 50h22%22/%3E%3Cpath d=%22M34 22l10-10m-4 0h4v4M46 24l10-10m-4 0h4v4%22/%3E%3C/g%3E%3Cg transform=%22translate%28470 30%29%22%3E%3Crect x=%2210%22 y=%2210%22 width=%2264%22 height=%2248%22 rx=%226%22/%3E%3Cpath d=%22M0 20h10M0 34h10M0 48h10M74 20h10M74 34h10M74 48h10M26 10v-8M42 10v-8M58 10v-8M26 58v8M42 58v8M58 58v8%22/%3E%3Cpath d=%22M10 28a6 6 0 0 1 0 12%22/%3E%3C/g%3E%3Cg transform=%22translate%2840 230%29%22%3E%3Cpath d=%22M0 28h30M30 6v44M46 6v44M46 28h30%22/%3E%3C/g%3E%3Cg transform=%22translate%28190 210%29%22%3E%3Crect x=%220%22 y=%2212%22 width=%2286%22 height=%2246%22 rx=%226%22/%3E%3Crect x=%2286%22 y=%2224%22 width=%2214%22 height=%2222%22/%3E%3Ccircle cx=%2262%22 cy=%2235%22 r=%2211%22/%3E%3Ccircle cx=%2262%22 cy=%2235%22 r=%223%22/%3E%3Cpath d=%22M12 12v-8h14v8M34 4v8%22/%3E%3C/g%3E%3Cg transform=%22translate%28370 230%29%22%3E%3Cpath d=%22M0 30h14a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0h14%22/%3E%3C/g%3E%3Cg transform=%22translate%28500 210%29%22%3E%3Crect x=%220%22 y=%220%22 width=%22100%22 height=%2262%22 rx=%225%22/%3E%3Crect x=%228%22 y=%228%22 width=%2238%22 height=%2230%22 rx=%222%22/%3E%3Cpath d=%22M56 12h32M56 22h32M56 32h22%22/%3E%3Cpath d=%22M60 54h6M72 54h6M84 54h6%22/%3E%3C/g%3E%3Cg transform=%22translate%2830 380%29%22%3E%3Cpath d=%22M0 30h46l18-20h40%22/%3E%3Ccircle cx=%220%22 cy=%2230%22 r=%224%22/%3E%3Ccircle cx=%22104%22 cy=%2210%22 r=%224%22/%3E%3Cpath d=%22M46 30l18 20h50%22/%3E%3Ccircle cx=%22114%22 cy=%2250%22 r=%224%22/%3E%3C/g%3E%3Cg transform=%22translate%28220 380%29%22%3E%3Crect x=%220%22 y=%220%22 width=%2296%22 height=%2258%22 rx=%226%22/%3E%3Cpath d=%22M14 0v-9M28 0v-9M42 0v-9M56 0v-9M70 0v-9M84 0v-9M14 58v9M28 58v9M42 58v9M56 58v9M70 58v9M84 58v9%22/%3E%3Cpath d=%22M12 14h40v30H12zM60 14h24M60 28h24M60 42h14%22/%3E%3C/g%3E%3Cg transform=%22translate%28400 370%29%22%3E%3Ccircle cx=%2240%22 cy=%2240%22 r=%2228%22/%3E%3Ccircle cx=%2240%22 cy=%2240%22 r=%226%22/%3E%3Cpath d=%22M40 12v-8M40 68v8M12 40h-8M68 40h8M52 28l16-16%22/%3E%3C/g%3E%3Cg transform=%22translate%28540 380%29%22%3E%3Cpath d=%22M0 0v40M0 20h28M28 6v28M40 12v16%22/%3E%3C/g%3E%3Cg transform=%22translate%2860 520%29%22%3E%3Cpath d=%22M0 20h20l8-16 10 32 10-32 10 32 8-16h20%22/%3E%3C/g%3E%3Cg transform=%22translate%28220 520%29%22%3E%3Cpath d=%22M0 24h70M0 36h70%22/%3E%3Cpath d=%22M70 14l16 22-16 22%22/%3E%3C/g%3E%3Cg transform=%22translate%28370 520%29%22%3E%3Crect width=%2290%22 height=%2252%22 rx=%225%22/%3E%3Cpath d=%22M12 14v24M24 14v24M36 14v24M48 14v24M60 14v24M72 14v24%22 stroke-dasharray=%222 5%22/%3E%3C/g%3E%3Cg transform=%22translate%28520 510%29%22%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%2222%22/%3E%3Cpath d=%22M30 14v16l10 8%22/%3E%3C/g%3E%3Cpath d=%22M320 180v12M314 186h12M610 360v12M604 366h12M170 340v12M164 346h12M600 600v12M594 606h12M10 620v12M4 626h12%22/%3E%3C/svg%3E");--dotc:rgba(255,255,255,.055);--shadow-pop:0 18px 50px -20px rgba(0,0,0,.7);
+  --ink:#e6eee9;--on-ink:#0b1613;--on-fail:#14161a;--art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22560%22%20height%3D%22560%22%20viewBox%3D%220%200%20560%20560%22%20fill%3D%22none%22%20stroke%3D%22%23cfe3da%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M200%2080L240%2080L380%2080L330%20130%22%2F%3E%3Cpath%20d%3D%22M20%20320L60%20320L130%20250%22%2F%3E%3Cpath%20d%3D%22M40%20140L140%2040L120%2060%22%2F%3E%3Cpath%20d%3D%22M60%20140L200%20140L100%20240L200%20240L260%20240%22%2F%3E%3Cpath%20d%3D%22M340%20540L390%20490L350%20530%22%2F%3E%3Cpath%20d%3D%22M60%20360L60%20220L120%20220L20%20320%22%2F%3E%3Cpath%20d%3D%22M400%20120L380%20140L360%20160L340%20180%22%2F%3E%3Cpath%20d%3D%22M120%20300L220%20200L270%20150L370%2050L420%20100%22%2F%3E%3Cpath%20d%3D%22M140%20500L200%20500L300%20600%22%2F%3E%3Cpath%20d%3D%22M320%20300L390%20370L530%20370L510%20390%22%2F%3E%3Cpath%20d%3D%22M260%20100L300%2060L400%2060L380%2080%22%2F%3E%3Cpath%20d%3D%22M360%20500L360%20420L310%20470L240%20540%22%2F%3E%3Cpath%20d%3D%22M500%20280L520%20300L520%20200%22%2F%3E%3Cpath%20d%3D%22M420%2040L420%20-40L420%20-180%22%2F%3E%3Cpath%20d%3D%22M520%20280L520%20180L600%20180L670%20250%22%2F%3E%3Cpath%20d%3D%22M100%20380L200%20380L240%20420%22%2F%3E%3Cpath%20d%3D%22M0%20380L180%20380L260%20300L560%20300%22%2F%3E%3Cpath%20d%3D%22M0%20390L190%20390L270%20310L560%20310%22%2F%3E%3Cpath%20d%3D%22M0%20400L200%20400L280%20320L560%20320%22%2F%3E%3Cpath%20d%3D%22M0%20410L210%20410L290%20330L560%20330%22%2F%3E%3Cpath%20d%3D%22M0%20420L220%20420L300%20340L560%20340%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2280%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22130%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22320%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22250%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22140%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2260%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22140%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22240%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22540%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22530%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22360%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22320%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22120%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22180%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22300%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22100%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22500%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22600%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22300%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22390%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22100%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%2280%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22500%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22540%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22500%22%20cy%3D%22280%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22200%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%2240%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22-180%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22280%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22670%22%20cy%3D%22250%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22380%22%20r%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22420%22%20r%3D%223.2%22%2F%3E%3Crect%20x%3D%22106%22%20y%3D%22492%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M110.0%20492v-5M110.0%20508v5%22%2F%3E%3Cpath%20d%3D%22M116.6%20492v-5M116.6%20508v5%22%2F%3E%3Cpath%20d%3D%22M123.2%20492v-5M123.2%20508v5%22%2F%3E%3Cpath%20d%3D%22M129.8%20492v-5M129.8%20508v5%22%2F%3E%3Crect%20x%3D%22166%22%20y%3D%22272%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M170.0%20272v-5M170.0%20288v5%22%2F%3E%3Cpath%20d%3D%22M176.6%20272v-5M176.6%20288v5%22%2F%3E%3Cpath%20d%3D%22M183.2%20272v-5M183.2%20288v5%22%2F%3E%3Cpath%20d%3D%22M189.8%20272v-5M189.8%20288v5%22%2F%3E%3Crect%20x%3D%22266%22%20y%3D%22332%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M270.0%20332v-5M270.0%20348v5%22%2F%3E%3Cpath%20d%3D%22M276.6%20332v-5M276.6%20348v5%22%2F%3E%3Cpath%20d%3D%22M283.2%20332v-5M283.2%20348v5%22%2F%3E%3Cpath%20d%3D%22M289.8%20332v-5M289.8%20348v5%22%2F%3E%3Crect%20x%3D%2266%22%20y%3D%22132%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M70.0%20132v-5M70.0%20148v5%22%2F%3E%3Cpath%20d%3D%22M76.6%20132v-5M76.6%20148v5%22%2F%3E%3Cpath%20d%3D%22M83.2%20132v-5M83.2%20148v5%22%2F%3E%3Cpath%20d%3D%22M89.8%20132v-5M89.8%20148v5%22%2F%3E%3Crect%20x%3D%22306%22%20y%3D%22272%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M310.0%20272v-5M310.0%20288v5%22%2F%3E%3Cpath%20d%3D%22M316.6%20272v-5M316.6%20288v5%22%2F%3E%3Cpath%20d%3D%22M323.2%20272v-5M323.2%20288v5%22%2F%3E%3Cpath%20d%3D%22M329.8%20272v-5M329.8%20288v5%22%2F%3E%3Crect%20x%3D%22366%22%20y%3D%22192%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M370.0%20192v-5M370.0%20208v5%22%2F%3E%3Cpath%20d%3D%22M376.6%20192v-5M376.6%20208v5%22%2F%3E%3Cpath%20d%3D%22M383.2%20192v-5M383.2%20208v5%22%2F%3E%3Cpath%20d%3D%22M389.8%20192v-5M389.8%20208v5%22%2F%3E%3C%2Fsvg%3E");--dotc:rgba(207,227,218,.05);--shadow-pop:0 18px 50px -20px rgba(0,0,0,.7);
   --gridc:rgba(255,255,255,.05)}
 html[data-theme="dark"] body{background:var(--bg);color:var(--fg)}
-html[data-theme="dark"] ::selection{background:#5a3317;color:#fff}
-html[data-theme="dark"] header.top{background:linear-gradient(var(--bg) 62%,rgba(18,19,22,0))}
+html[data-theme="dark"] ::selection{background:#3c5a1a;color:#fff}
+html[data-theme="dark"] header.top{background:linear-gradient(var(--bg) 62%,rgba(11,22,19,0))}
 html[data-theme="dark"] .btn.stop,html[data-theme="dark"] .btn.stopping,html[data-theme="dark"] .btn.danger,html[data-theme="dark"] main .btn.danger,html[data-theme="dark"] main .btn.stop{background:var(--fail);color:var(--on-fail)}
 html[data-theme="dark"] .btn:disabled,html[data-theme="dark"] main .btn:disabled{color:#6d6f77;background:transparent}
 html[data-theme="dark"] .tgl-t{background:var(--quiet)}
@@ -2642,13 +2642,13 @@ html[data-theme="dark"] .ni[aria-current="true"] .dot{background:#8a8d95}
 html[data-theme="dark"] .ni[aria-current="true"] .dot.fail{background:#c93a2e}
 /* code */
 html[data-theme="dark"] .cm-s-bench .CodeMirror-selected,html[data-theme="dark"] .cm-s-bench.CodeMirror-focused .CodeMirror-selected,html[data-theme="dark"] .cm-s-bench .CodeMirror-line::selection,html[data-theme="dark"] .cm-s-bench .CodeMirror-line>span::selection,html[data-theme="dark"] .cm-s-bench .CodeMirror-line>span>span::selection{background:#44301d}
-html[data-theme="dark"] .cm-s-bench span.cm-keyword{color:#a9b8ff}
+html[data-theme="dark"] .cm-s-bench span.cm-keyword{color:#d6f56e}
 html[data-theme="dark"] .cm-s-bench span.cm-builtin,html[data-theme="dark"] .cm-s-bench span.cm-type{color:#8fc8f2}
 html[data-theme="dark"] .cm-s-bench span.cm-string,html[data-theme="dark"] .cm-s-bench span.cm-string-2{color:#8fdcae}
 html[data-theme="dark"] .cm-s-bench span.cm-number,html[data-theme="dark"] .cm-s-bench span.cm-atom{color:#f0b79a}
 html[data-theme="dark"] .cm-s-bench span.cm-meta{color:#c3a8f0}
 html[data-theme="dark"] .cm-s-bench span.cm-comment{color:#8c8b86}
-html[data-theme="dark"] .cm-s-bench .CodeMirror-matchingbracket{color:#a9b8ff!important}
+html[data-theme="dark"] .cm-s-bench .CodeMirror-matchingbracket{color:#d6f56e!important}
 /* figures: motors, breadboard and the rest of the .isoc drawings go to ink on graphite; the ESP boards keep their own dark palette */
 html[data-theme="dark"] .isoc:not(:is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf)){--anatomy-paper:#2a2d34;--anatomy-shade-0:#1c1e23;--anatomy-shade-1:#23262c;--anatomy-shade-2:#2b2e35;--anatomy-shade-3:#343841;--anatomy-top:#41454f;
   --anatomy-hi:#e6e3da;--anatomy-mid:#b4b2aa;--anatomy-lo:#8a8982;--anatomy-faint:#454851;--anatomy-lit:#fff;--anatomy-dot:#e6e3da;--anatomy-red:#ff6a5e;--anatomy-green:#2fcf7a;--anatomy-blue:#55b0f0}
@@ -2680,7 +2680,7 @@ html[data-theme="dark"] .hm-plate,html[data-theme="dark"] .bpd-tf{background:tra
 html[data-theme="dark"] :is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc{--anatomy-faint:#555961}
 html[data-theme="dark"] :is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .iso-edge{stroke:#8a8d95}
 html[data-theme="dark"] :is(.hm-plate,.bp-grow,.bp-fig,.bpd-tf).isoc .hm-shadow{fill:rgba(0,0,0,.4)}
-html[data-theme="dark"] .hm-big span,html[data-theme="dark"] .bpd-big span{color:#23262c}
+html[data-theme="dark"] .hm-big span,html[data-theme="dark"] .bpd-big span{color:#1f3832}
 html[data-theme="dark"] .hm-big,html[data-theme="dark"] .bpd-big{text-shadow:none}
 html[data-theme="dark"] .bpd-nav{background:var(--hover);color:var(--fg)}
 .simtag{font-size:12px}
@@ -2708,6 +2708,26 @@ html[data-theme="dark"] .bpd-nav{background:var(--hover);color:var(--fg)}
 .pj-new .pj-in{background:var(--surface)}
 input::placeholder,textarea::placeholder{color:var(--faint);opacity:1}
 .pj-mk{width:250px}
+
+/* =====================================================================
+   dep_x126: PCB green palette (deep green + sage, chartreuse accent), Home as one flow
+   ===================================================================== */
+html:not([data-theme="dark"]) .hm-k,html:not([data-theme="dark"]) .hm-n,html:not([data-theme="dark"]) .chain .ar{color:#2f6b1c}
+html[data-theme="dark"] .hm-k,html[data-theme="dark"] .hm-n,html[data-theme="dark"] .chain .ar{color:var(--accent)}
+:focus-visible{outline-color:#2f6b1c}
+html[data-theme="dark"] :focus-visible{outline-color:var(--accent)}
+.hm-boards{position:relative;margin:8vh 0 0;padding-top:2vh;scroll-margin-top:calc(var(--gb-s,64px) + 8px)}
+.hm-boards .bpk{padding-bottom:2vh}
+.hm-boards .bpd-head .hm-k,.hm-index .hm-k{margin-bottom:10px}
+.hm-index{scroll-margin-top:calc(var(--gb-s,64px) + 8px)}
+.hm-index.hm-lock{position:relative}
+.hm-index.hm-lock .hm-grid,.hm-index.hm-lock .hm-q,.hm-index.hm-lock .hm-foot{opacity:.32;pointer-events:none;filter:saturate(.4);user-select:none}
+.hm-lockn{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:14px;background:var(--accent-soft);color:var(--fg)}
+.hm-lockn p{margin:0}
+.bp-card{background:var(--surface);border:0;box-shadow:none}
+.bp-card .bp-fig{background:var(--field-hi);border-radius:16px}
+.bp-card:hover,.bp-card:focus-visible{background:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
+.bp-card .bp-d,.bp-card .bp-m{color:var(--muted)}
 /*DUMECSS:end*/
 </style>
 
@@ -10407,9 +10427,9 @@ function homeGo(id){
   if(t)t.scrollIntoView({behavior:m?'auto':'smooth',block:'start'});
 }
 function homePage(b){
-  const bd=BRD.cur?BRD.by(BRD.cur):null;
-  if(!bd||BRD.picking){pickerPage(b);return}
-  const FG=BD.fig(bd.id),CH=hmChapters(bd,FG),nAll=PARTS.filter(p=>!noRes(p)).length,nParts=PARTS.filter(p=>!noRes(p)&&BRD.fit(p).ok).length;
+  /* one long page: the welcome story with the turning board, then the board wheel, then the parts. The story uses the DevKit until a board is chosen. */
+  const chosen=!!BRD.cur,bd=BRD.by(BRD.cur||'devkit');
+  const FG=BD.fig(bd.id),CH=hmChapters(bd,FG),nAll=PARTS.filter(p=>!noRes(p)).length,nParts=chosen?PARTS.filter(p=>!noRes(p)&&BRD.fit(p).ok).length:nAll;
   const sec=(ch,id,cls,...k)=>el('section',{class:'hm-sec '+cls,'data-ch':ch,id},...k);
   const kick=t=>el('p',{class:'hm-k'},t);
   const step=(n,title,body,...more)=>el('div',{class:'hm-step'},el('span',{class:'hm-n','aria-hidden':'true'},n),el('div',{},el('h3',{},title),el('p',{},body),...more));
@@ -10421,11 +10441,11 @@ function homePage(b){
       kick('ESP32 Live Tester'),
       el('h2',{},'Check any part works before you build with it.'),
       el('p',{class:'hm-lead'},'Plug your ESP32 into your computer, open this page and pick a part. You get the wiring, a live test that draws the part as it runs, and a clear pass or fail. You never write test code.'),
-      el('p',{class:'hm-board'},el('span',{},'Testing with'),el('b',{},bd.n),btn('Change board',()=>pickBoard(),'sm')),
+      chosen?el('p',{class:'hm-board'},el('span',{},'Testing with'),el('b',{},bd.n),btn('Change board',()=>pickBoard(),'sm')):null,
       el('div',{class:'hm-cta'},
-        btn('Get started',()=>homeGo('hm-s1'),'primary'),
-        btn('Try simulated mode',async()=>{try{if(Link.mode!=='demo')await toggleDemo();show('led');window.scrollTo(0,0)}catch(e){toast(e.message)}}),
-        btn('Search '+nAll+' parts',()=>palOpen(),'')),
+        chosen?btn('Pick a part',()=>homeGo('hm-index'),'primary'):btn('Pick your board',()=>homeGo('hm-boards'),'primary'),
+        btn('How it works',()=>homeGo('hm-idea'),''),
+        chosen?btn('Search '+nAll+' parts',()=>palOpen(),''):null),
       palRecent().length?el('div',{class:'hm-recent'},el('span',{},'Pick up where you left off'),...palRecent().slice(0,4).map(id=>{const p=PARTS.find(x=>x.id===id);return el('a',{href:'#'+id,class:'hm-chip',onclick:e=>{e.preventDefault();show(id);window.scrollTo(0,0)}},p.n.length>34?p.n.slice(0,32)+'…':p.n)})):null,
       el('div',{class:'hm-facts'},fact(String(nParts),nParts===nAll?'parts with a test page':'of '+nAll+' parts fit this board'),fact('1','firmware, flashed once'),fact('0','lines of test code to write'))),
     sec(1,'hm-idea','',
@@ -10471,12 +10491,16 @@ function homePage(b){
     sec(8,'hm-flash','hm-wide',
       kick('The flashing software'),
       el('h3',{class:'hm-h'},'Install the tester from this page.'),
-      el('p',{},'The installer is built into this page. It uses Web Serial to write the tester firmware for the '+bd.n+' ('+BRD.CHIPS[bd.fam].n+'). It checks the chip first and refuses a different one. The Arduino IDE route below it does the same job by hand.'),
-      el('div',{class:'hm-fw'},firmwareBlock())),
+      chosen?el('p',{},'The installer is built into this page. It uses Web Serial to write the tester firmware for the '+bd.n+' ('+BRD.CHIPS[bd.fam].n+'). It checks the chip first and refuses a different one. The Arduino IDE route below it does the same job by hand.')
+        :el('p',{},'The installer is built into this page and writes the tester firmware over Web Serial, with no Arduino IDE. The firmware depends on your board, so pick it first.'),
+      chosen?el('div',{class:'hm-fw'},firmwareBlock()):el('div',{class:'hm-cta'},btn('Pick your board',()=>homeGo('hm-boards'),'primary'))),
     sec(9,'hm-pick','hm-end'));
   const stage=homeStage(FG.spec&&FG.spec.big||'ESP32',bd);
   const root=el('div',{class:'hm'},stage.node,flow,...stage.extra);
-  b.append(root,homeIndex());
+  const boards=el('section',{class:'hm-boards',id:'hm-boards','aria-label':'Choose your board'});
+  b.append(root,boards,homeIndex());
+  /* the wheel measures itself, so it is built once the page is in the document */
+  queueMicrotask(()=>{if(boards.isConnected)pickerPage(boards);else requestAnimationFrame(()=>pickerPage(boards))});
   requestAnimationFrame(()=>homeMount(root,stage,FG,CH));
 }
 function homeStage(big,bd){
@@ -10515,9 +10539,11 @@ function homeIndex(){
     for(const c of cards){let n=0;for(const a of c.querySelectorAll('.hm-chip')){const ok=t.every(w=>a.dataset.s.includes(w));a.hidden=!ok;if(ok)n++}c.hidden=!n;if(n)any=true}
     none.hidden=any;
   });
-  return el('section',{class:'hm-index',id:'hm-index'},
-    el('div',{class:'hm-ih'},el('div',{},el('h3',{class:'hm-h'},'Pick a part to test.')),q),none,
-    el('div',{class:'hm-grid'},cards),
+  const bd=BRD.cur?BRD.by(BRD.cur):null;
+  return el('section',{class:'hm-index'+(bd?'':' hm-lock'),id:'hm-index'},
+    el('div',{class:'hm-ih'},el('div',{},el('p',{class:'hm-k'},bd?'Step 2 of 2, '+bd.n:'Step 2 of 2'),el('h3',{class:'hm-h'},'Pick a part to test.')),q),none,
+    bd?null:el('div',{class:'hm-lockn'},el('p',{},'Choose your board first. The parts that fit, and their pins, depend on it.'),btn('Pick your board',()=>homeGo('hm-boards'),'primary')),
+    el('div',{class:'hm-grid','aria-hidden':bd?null:'true'},cards),
     el('div',{class:'hm-foot'},btn('Start a project',()=>{show('projects');window.scrollTo(0,0)}),btn('Pin map and parts table',()=>{show('overview');window.scrollTo(0,0)}),btn('Back to the top',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})));
 }
 const kick0=t=>el('p',{class:'hm-k'},t);
@@ -10664,7 +10690,7 @@ function homeMount(root,S,FG,HM_CH){
   grab(hit);grab(S.ihit);
   hit.addEventListener('keydown',e=>{const s=e.key==='ArrowLeft'?-15:e.key==='ArrowRight'?15:0;if(!s)return;e.preventDefault();user.az+=s;rel=performance.now()+2500;kick()});
   const fabIc=el('span',{class:'ic','aria-hidden':'true'});fabIc.innerHTML='<svg viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';const fab=el('button',{class:'hm-fab',type:'button','aria-label':'Search parts',onclick:()=>palOpen()},fabIc,el('span',{class:'tx'},'Search parts'),el('kbd',{},palKey()));root.appendChild(fab);
-  const fabUpd=()=>{const idx=document.getElementById('hm-index'),it=idx&&idx.isConnected?idx.getBoundingClientRect().top:1e9,hide=it<innerHeight*.25;document.body.classList.toggle('hm-idxin',it<innerHeight*.85);fab.classList.toggle('on',scrollY>Math.max(260,innerHeight*.7)&&!hide)};addEventListener('scroll',fabUpd,{passive:true});fabUpd();
+  const fabUpd=()=>{const idx=document.getElementById('hm-index'),bx=document.getElementById('hm-boards'),bt=bx&&bx.isConnected?bx.getBoundingClientRect().top:1e9,it=idx&&idx.isConnected?idx.getBoundingClientRect().top:1e9,hide=it<innerHeight*.25;document.body.classList.toggle('hm-idxin',Math.min(it,bt)<innerHeight*.85);fab.classList.toggle('on',scrollY>Math.max(260,innerHeight*.7)&&!hide)};addEventListener('scroll',fabUpd,{passive:true});fabUpd();
   if(!mq.matches){const b=document.createElement('div');b.className='hm-bang';b.setAttribute('aria-hidden','true');root.appendChild(b);setTimeout(()=>b.remove(),2200)}
   HM_HOLD.on=false;
   if(held){root.classList.add('hm-held');HM_HOLD.warm=()=>warm;HM_HOLD.release=()=>{held=false;root.classList.remove('hm-held');kick()}}
@@ -10764,7 +10790,7 @@ navRecentInit();
 let _pick=false;
 Object.defineProperty(BRD,'picking',{get:()=>_pick,set:v=>{_pick=!!v;try{searchLock()}catch(e){}},configurable:true});
 /* no search until a board is chosen: the parts that fit depend on it */
-BRD.locked=()=>!BRD.cur||BRD.picking;
+BRD.locked=()=>!BRD.cur;
 function searchLock(){
   const on=BRD.locked(),why='Pick your board first. Search opens once you have chosen one.';
   for(const id of ['bSearch','navQ']){const e=document.getElementById(id);if(!e)continue;e.disabled=on;e.classList.toggle('locked',on);if(on)e.setAttribute('title',why);else e.removeAttribute('title')}
@@ -10777,7 +10803,13 @@ const BP_FAMS=[
   ['s2','ESP32-S2','Wi-Fi only, USB built in.'],
   ['c6','ESP32-C6','Wi-Fi 6, Thread and Zigbee.']
 ];
-function pickBoard(){BRD.picking=true;show('home');window.scrollTo(0,0)}
+/* the board wheel lives on the Home page, between the welcome story and the parts: every "change board" goes there */
+function pickBoard(){
+  BRD.picking=false;
+  const at=()=>{const t=document.getElementById('hm-boards');if(t)window.scrollTo(0,t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gb-s'))||0))};
+  if(typeof cur!=='undefined'&&cur==='home'&&document.getElementById('hm-boards')){homeGo('hm-boards');return}
+  Promise.resolve(show('home')).then(()=>requestAnimationFrame(()=>requestAnimationFrame(at)));
+}
 function pickerStr(id,az,t,lab,elv,zm){const f=BD.fig(id),W=400,H=300,P=f.cam(W,H,az,elv||34,zm||1.02,f.focus.hero);return f.draw(P,{ex:0,lit:'',t:t||0,lite:false,noLabels:!lab,W,H})}
 function pickerDraw(svg,id,az,t,lab,elv,zm){
   const f=BD.fig(id),W=400,H=300,P=f.cam(W,H,az,elv||34,zm||1.02,f.focus.hero);
@@ -10789,36 +10821,19 @@ function pickerDraw(svg,id,az,t,lab,elv,zm){
 /* the card grows to fill the window, then the story starts with that board */
 /* the new home page is built under the overlay and held still until its board has drawn, so the spin-in starts on a ready frame */
 const HM_HOLD={on:false,warm:null,release:null};
+/* choosing a board rebuilds Home for it, keeps the wheel where it was on screen, then glides down to the parts */
 function pickerGo(id,card){
   const html=document.documentElement;
   if(html.classList.contains('bp-busy'))return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const done=()=>{BRD.set(id);BRD.picking=false;return show('home')};
-  if(reduce||!card){done().then(()=>window.scrollTo(0,0));return}
-  const fig=card.querySelector('.bp-fig'),fr=fig.getBoundingClientRect();
-  const W=html.clientWidth,H=innerHeight;
-  /* transforms and a clip only: nothing in this grow changes layout, so it stays on the compositor */
-  const g=el('div',{class:'bp-grow isoc','aria-hidden':'true'});
-  const sv=(card.querySelector('svg.l')||card.querySelector('svg')).cloneNode(true);sv.removeAttribute('style');sv.setAttribute('class','hm-svg');g.append(sv);
-  const k=Math.min(fr.width/400,fr.height/300)/Math.min(W/400,H/300);
-  sv.style.transform='translate3d('+(fr.left+fr.width/2-W/2).toFixed(1)+'px,'+(fr.top+fr.height/2-H/2).toFixed(1)+'px,0) scale('+k.toFixed(4)+')';
-  g.style.clipPath='inset('+fr.top.toFixed(1)+'px '+(W-fr.right).toFixed(1)+'px '+(H-fr.bottom).toFixed(1)+'px '+fr.left.toFixed(1)+'px round 22px)';
-  document.body.append(g);html.classList.add('bp-busy');
-  const root=$('.bpk');if(root)root.classList.add('go');
-  g.getBoundingClientRect();
-  g.style.clipPath='inset(0px 0px 0px 0px round 0px)';sv.style.transform='translate3d(0,0,0) scale(1)';
-  setTimeout(async()=>{
-    HM_HOLD.on=true;HM_HOLD.warm=HM_HOLD.release=null;
-    try{await done()}finally{HM_HOLD.on=false}
-    window.scrollTo(0,0);
-    const t=performance.now();
-    const reveal=()=>{
-      if(HM_HOLD.warm&&!HM_HOLD.warm()&&performance.now()-t<1100){requestAnimationFrame(reveal);return}
-      if(HM_HOLD.release)HM_HOLD.release();
-      requestAnimationFrame(()=>{g.classList.add('out');setTimeout(()=>{g.remove();html.classList.remove('bp-busy')},320)});
-    };
-    requestAnimationFrame(reveal);
-  },440);
+  const box=document.getElementById('hm-boards'),off=box?box.getBoundingClientRect().top:0;
+  html.classList.add('bp-busy');
+  BRD.set(id);BRD.picking=false;
+  Promise.resolve(show('home')).then(()=>{
+    const nb=document.getElementById('hm-boards');
+    html.classList.remove('bp-busy');
+    if(nb)window.scrollTo(0,nb.getBoundingClientRect().top+scrollY-off);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>homeGo('hm-index')));
+  },()=>html.classList.remove('bp-busy'));
 }
 function pickerGrid(b){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10859,9 +10874,9 @@ function pickerGrid(b){
       el('li',{},el('b',{},'None match?'),' Pick the one with the same chip. The chip name is printed on the metal can.')));
   const root=el('div',{class:'bpk'},defs,
     el('div',{class:'bp-head'},
-      el('p',{class:'hm-k'},'ESP32 Live Tester'),
+      el('p',{class:'hm-k'},'Step 1 of 2'),
       el('h2',{},'Which board are you testing with?'),
-      el('p',{class:'bp-lead'},'Pick the one on your desk. The steps, the firmware and the parts that fit change with it. You can change it later with the board button at the top.')),
+      el('p',{class:'bp-lead'},'Tap the one on your desk. The parts below, their pins and the firmware follow your choice.')),
     ...rowsOf,
     el('p',{class:'bp-note'},'Board drawings use the Anatomy isometric kit (MIT). The Build tab uses real part models from the KiCad library (CC-BY-SA 4.0) and three.js (MIT). Layouts are schematic: the right ports, buttons and pins, not measured to the millimetre.'),
     help,
@@ -11057,6 +11072,7 @@ function pickerDock(b){
   arena.addEventListener('pointerleave',()=>{if(!drag){tpx=0;tpy=0}});
   window.addEventListener('keydown',e=>{
     if(!arena.isConnected||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+    {const r=arena.getBoundingClientRect();if(r.bottom<innerHeight*.25||r.top>innerHeight*.75)return}
     const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
     if(!d||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.nodeName)||''))return;
     e.preventDefault();step(d);
@@ -11077,8 +11093,9 @@ function pickerDock(b){
   wake();
   const root=el('div',{class:'bpk bpd'},defs,
     el('div',{class:'bp-head bpd-head'},
+      el('p',{class:'hm-k'},'Step 1 of 2'),
       el('h2',{},'Which board are you testing with?'),
-      el('p',{class:'bp-lead'},'Turn the wheel to the board on your desk, then click it. The steps, the firmware and the parts that fit change with it.')),
+      el('p',{class:'bp-lead'},'Turn the wheel to the board on your desk, then click it. The parts below, their pins and the firmware follow your choice.')),
     arena,
     el('p',{class:'bp-note'},'Board drawings use the Anatomy isometric kit (MIT). The Build tab uses real part models from the KiCad library (CC-BY-SA 4.0) and three.js (MIT). Layouts are schematic: the right ports, buttons and pins, not measured to the millimetre.'),help);
   b.append(root);
@@ -14646,7 +14663,7 @@ function pipeline(R,opt={}){
       fq.material.uniforms.tColor.value=rtC.texture;fq.material.uniforms.tDepth.value=rtD.texture;fq.material.uniforms.range.value=cam.far-cam.near;
       R.setRenderTarget(null);R.setClearColor(ca,aa);R.render(qs,qc);R.setRenderTarget(prev);
     },
-    look(dark){const u=fq.material.uniforms;u.skyA.value.set(...(dark?[.118,.124,.14]:[.965,.965,.957]));u.skyB.value.set(...(dark?[.082,.086,.098]:[.9,.9,.89]));u.ink.value.set(...(dark?[.9,.89,.86]:[.2,.19,.22]))},
+    look(dark){const u=fq.material.uniforms;u.skyA.value.set(...(dark?[.06,.1,.088]:[.945,.96,.945]));u.skyB.value.set(...(dark?[.04,.07,.062]:[.87,.9,.87]));u.ink.value.set(...(dark?[.9,.89,.86]:[.2,.19,.22]))},
     dispose(){rtC&&rtC.dispose();rtD&&rtD.dispose();dmat.dispose();fq.material.dispose();fq.geometry.dispose()}
   };
 }
@@ -15340,7 +15357,7 @@ const GROUP_PLAN=[
     if(b){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Light mode':'Dark mode'}
     let m=document.querySelector('meta[name="theme-color"]');
     if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}
-    m.content=d?'#121316':'#ebebe9';
+    m.content=d?'#0b1613':'#0f3b33';
     if(save)put(t);
     window.dispatchEvent(new CustomEvent('cts-theme',{detail:t}));
   }
@@ -15541,7 +15558,7 @@ $('#gnav').addEventListener('click',e=>{
 {let m=false;const f=()=>{const on=scrollY>90;if(on!==m){m=on;document.body.classList.toggle('gb-min',on)}};addEventListener('scroll',f,{passive:true});f()}
 $('#bDemo').addEventListener('click',()=>toggleDemo().catch(e=>toast(e.message)));
 $('#navSel').addEventListener('change',e=>show(e.target.value));
-$('#brandHome').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(BRD.cur){BRD.picking=false;Promise.resolve(show('home')).then(()=>window.scrollTo(0,0))}else pickBoard()});
+$('#brandHome').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();BRD.picking=false;Promise.resolve(show('home')).then(()=>window.scrollTo(0,0))});
 {const q=$('#navQ');
  q.addEventListener('input',()=>{navQuery=q.value;renderNav()});
  q.addEventListener('keydown',e=>{
