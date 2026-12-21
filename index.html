@@ -2728,6 +2728,35 @@ html[data-theme="dark"] :focus-visible{outline-color:var(--accent)}
 .bp-card .bp-fig{background:var(--field-hi);border-radius:16px}
 .bp-card:hover,.bp-card:focus-visible{background:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
 .bp-card .bp-d,.bp-card .bp-m{color:var(--muted)}
+
+/* ---------- dep_x127: opening screen (after hadrian.org): huge left title, the board top right, the explanation under it ---------- */
+.hm-intro::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(15,59,51,.06) calc(25% - 1px) 25%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 40%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent 8%,#000 40%,#000 80%,transparent)}
+html[data-theme="dark"] .hm-intro::before{background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(207,227,218,.05) calc(25% - 1px) 25%)}
+.hm-title{position:absolute;left:clamp(20px,4vw,72px);top:calc(var(--gb-h,64px) + 13vh);width:min(52vw,820px);text-align:left;pointer-events:none}
+.hm-title .hm-k{margin:0 0 22px}
+.hm-title h1{margin:0;font:500 clamp(64px,9vw,168px)/.92 var(--f-read);letter-spacing:-.055em;color:var(--ink);text-transform:none}
+.hm-title h1 span{display:block}
+.hm-tside{position:absolute;right:clamp(20px,4vw,72px);bottom:clamp(40px,9vh,96px);width:min(360px,30vw);text-align:left;pointer-events:auto}
+.hm-tl{margin:0;font:400 15px/1.6 var(--f-read);color:var(--fg);text-wrap:pretty}
+.hm-tcta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hm-tcta .btn{min-height:40px;padding:0 16px}
+.hm-scrollcue{left:clamp(20px,4vw,72px)!important;right:auto!important;bottom:clamp(40px,9vh,96px)!important;align-items:flex-start!important;flex-direction:row!important;gap:10px!important;text-transform:none;letter-spacing:.02em}
+.hm-scrollcue span{height:1px!important;width:28px!important;background:var(--ink)!important;animation:none!important}
+.hm-ihit{inset:auto!important;left:var(--ih-l,50vw)!important;top:var(--ih-t,20vh)!important;width:var(--ih-w,40vw)!important;height:var(--ih-h,50vh)!important}
+.hm.in-intro .hm-intro{z-index:4}
+@media (max-width:899px){
+  .hm-title{top:calc(var(--gb-h,64px) + 24px);width:auto;right:20px}
+  .hm-title .hm-k{margin-bottom:12px}
+  .hm-title h1{font-size:clamp(44px,12vw,72px)}
+  .hm-tside{left:20px;right:20px;width:auto;bottom:24px}
+  .hm-tl{font-size:14px}
+  .hm-scrollcue{display:none!important}
+  .hm-intro::before{display:none}
+}
+/* the opening screen needs the whole first screen on every width, so the story starts below it */
+html body .hm-spacer{height:calc(100svh - var(--gb-h,64px))!important}
 /*DUMECSS:end*/
 </style>
 
@@ -10438,9 +10467,9 @@ function homePage(b){
   const flow=el('div',{class:'hm-flow'},
     el('div',{class:'hm-spacer','aria-hidden':'true'}),
     sec(0,'hm-hero','hm-hero',
-      kick('ESP32 Live Tester'),
-      el('h2',{},'Check any part works before you build with it.'),
-      el('p',{class:'hm-lead'},'Plug your ESP32 into your computer, open this page and pick a part. You get the wiring, a live test that draws the part as it runs, and a clear pass or fail. You never write test code.'),
+      kick('The board'),
+      el('h2',{},'Meet the board that runs every test.'),
+      el('p',{class:'hm-lead'},'Keep scrolling. Each stop lights up one part of the board and says what it does for the tester: the USB port, the chip, the buttons, the pins.'),
       chosen?el('p',{class:'hm-board'},el('span',{},'Testing with'),el('b',{},bd.n),btn('Change board',()=>pickBoard(),'sm')):null,
       el('div',{class:'hm-cta'},
         chosen?btn('Pick a part',()=>homeGo('hm-index'),'primary'):btn('Pick your board',()=>homeGo('hm-boards'),'primary'),
@@ -10516,10 +10545,18 @@ function homeStage(big,bd){
   const plate=el('div',{class:'hm-plate isoc'},gl,svg,ov,call);
   const hit=el('div',{class:'hm-hit',tabindex:'0',role:'group','aria-label':'Board view. Left and right arrow keys turn the board.'});
   const node=el('figure',{class:'hm-stage'},plate,hit,corner('rt','Scroll to turn, drag to spin'),corner('br','',{'data-readout':''}));
-  const letters=[...big].map((c,i)=>el('span',{style:'--i:'+i+(c===' '?';width:.12em;overflow:hidden':'')},c));
-  const intro=el('div',{class:'hm-intro','aria-hidden':'true'},
-    el('p',{class:'hm-big',style:'font-size:calc(clamp(96px,'+Math.min(28,140/big.length).toFixed(1)+'vw,'+Math.round(Math.min(480,2400/big.length))+'px)*var(--wf,1))'},...letters),
-    el('p',{class:'hm-scrollcue'},el('span',{}),'Scroll'));
+  /* the opening screen: a title and a plain explanation above the board, gone as soon as the reader scrolls */
+  const nParts=PARTS.filter(p=>!noRes(p)).length;
+  const intro=el('div',{class:'hm-intro'},
+    el('div',{class:'hm-title'},
+      el('p',{class:'hm-k'},'ESP32 Live Tester'),
+      el('h1',{},el('span',{},'Test it'),' ',el('span',{},'before you'),' ',el('span',{},'build it.'))),
+    el('div',{class:'hm-tside'},
+      el('p',{class:'hm-tl'},'Plug an ESP32 into your computer and pick a part. This page shows how to wire it, runs a live test you can watch, and gives a clear pass or fail. One firmware, flashed once. No test code to write.'),
+      el('div',{class:'hm-tcta'},
+        btn(BRD.cur?'Pick a part':'Pick your board',()=>homeGo(BRD.cur?'hm-index':'hm-boards'),'primary'),
+        btn('How it works',()=>homeGo('hm-idea'),''))),
+    el('p',{class:'hm-scrollcue','aria-hidden':'true'},el('span',{}),'Scroll to look inside the board'));
   const ihit=el('div',{class:'hm-ihit','aria-hidden':'true'});
   return {node,plate,svg,ov,call,hit,intro,ihit,gl,extra:[intro,ihit]};
 }
@@ -10603,7 +10640,17 @@ function homeMount(root,S,FG,HM_CH){
       bigEl.style.setProperty('--wf',(cur*f).toFixed(3));
     }
   }
-  function size(){W=document.documentElement.clientWidth;H=innerHeight;park();warpHome();svg.setAttribute('viewBox','0 0 '+W+' '+H);ov.setAttribute('viewBox','0 0 '+W+' '+H);dirty=true}
+  let BX=null;const ttl=intro.querySelector('.hm-title'),tside=intro.querySelector('.hm-tside');
+  /* where the board sits before scrolling: right of the title on wide screens, between the title and the text on phones */
+  function introBox(){
+    const tf=intro.style.transform;intro.style.transform='none';
+    const t=ttl.getBoundingClientRect(),sd=tside.getBoundingClientRect();intro.style.transform=tf;
+    const nar=!hmWide(),gb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gb-h'))||64,pad=Math.max(20,W*.04);
+    const l=nar?16:Math.max(t.right+W*.02,W*.5),r=W-(nar?16:pad),tp=nar?t.bottom+6:gb+H*.04,bt=(nar?sd.top:sd.top)-12;
+    BX={l,t:tp,w:Math.max(120,r-l),h:Math.max(110,bt-tp)};
+    ihit.style.setProperty('--ih-l',BX.l+'px');ihit.style.setProperty('--ih-t',BX.t+'px');ihit.style.setProperty('--ih-w',BX.w+'px');ihit.style.setProperty('--ih-h',BX.h+'px');
+  }
+  function size(){W=document.documentElement.clientWidth;H=innerHeight;if(ttl&&tside)introBox();park();warpHome();svg.setAttribute('viewBox','0 0 '+W+' '+H);ov.setAttribute('viewBox','0 0 '+W+' '+H);dirty=true}
   function target(){
     const narrow=!hmWide(),mid=innerHeight/2;
     const cs=secs.map(s=>{const r=s.getBoundingClientRect();return r.top+r.height/2});
@@ -10621,7 +10668,7 @@ function homeMount(root,S,FG,HM_CH){
     const age=mq.matches?9:AGE,e=1-Math.pow(1-hmClamp(age/1.5,0,1),4);
     const az=st.az+user.az+(1-e)*-200,elv=hmClamp(st.el+user.el,12,70),sl=geo();
     const nar=!hmWide(),rs=0;
-    const cx=lerp(W/2,sl.l+sl.w/2,pS),cy=lerp(H*(nar?.56:.62),sl.t+(sl.h-rs)/2,pS),fw=lerp(W*.86,sl.w,pS),fh=lerp(H*(nar?.62:.56),sl.h-rs,pS);
+    const ib=BX||{l:W*.25,t:H*.3,w:W*.5,h:H*.5},cx=lerp(ib.l+ib.w/2,sl.l+sl.w/2,pS),cy=lerp(ib.t+ib.h/2,sl.t+(sl.h-rs)/2,pS),fw=lerp(ib.w,sl.w,pS),fh=lerp(ib.h,sl.h-rs,pS);
     const P=FG.cam(W,H,az,elv,st.zoom*lerp(.4,1,e)*lerp(1.12,nar?.85:1,pS),st.f,{cx,cy,fw,fh});
     const t1=performance.now();
     if(GLS.on)GLH.draw(GLS.S,P,{W,H,dpr:GLH.dpr(),t:now/1000,lit});
