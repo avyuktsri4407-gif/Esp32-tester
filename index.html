@@ -9952,7 +9952,7 @@ function want(){
   return WANT;
 }
 /* dep_x122: the board heroes and picker cards are the light ink drawings (anatomy iso kit). Set BOARDS3D=true to bring the dark KiCad 3D boards back. The Build tab keeps using three.js either way. */
-const BOARDS3D=false;
+const BOARDS3D=true;
 function boards(){return BOARDS3D&&want()}
 function ready(){
   if(loadP)return loadP;
@@ -10423,8 +10423,10 @@ function shared(){if(!SS)SS=stage(canvas(),{});return SS}
 const dpr=()=>Math.min(window.devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);
 function fig(id){return BD.glfig(id)}
 /* a still of one board as a PNG data URL, for the small picker cards */
+/* stills render on their own canvas and context, so they never overwrite the live board on the shared canvas */
+let SNAP=null;
 function snap(id,az,elv,zm,lab,t){
-  const S=shared();board(S,id);const f=fig(id),W=400,H=300,P=f.cam(W,H,az,elv||34,zm||1.02,f.focus.hero);
+  const S=SNAP||(SNAP=stage(document.createElement('canvas'),{}));board(S,id);const f=fig(id),W=400,H=300,P=f.cam(W,H,az,elv||34,zm||1.02,f.focus.hero);
   draw(S,P,{W,H,dpr:2,t:t||0,lit:'',nolab:!lab,floor:false});
   return S.renderer.domElement.toDataURL('image/png');
 }
@@ -10669,9 +10671,9 @@ function homeMount(root,S,FG,HM_CH){
     const az=st.az+user.az+(1-e)*-200,elv=hmClamp(st.el+user.el,12,70),sl=geo();
     const nar=!hmWide(),rs=0;
     const ib=BX||{l:W*.25,t:H*.3,w:W*.5,h:H*.5},cx=lerp(ib.l+ib.w/2,sl.l+sl.w/2,pS),cy=lerp(ib.t+ib.h/2,sl.t+(sl.h-rs)/2,pS),fw=lerp(ib.w,sl.w,pS),fh=lerp(ib.h,sl.h-rs,pS);
-    const P=FG.cam(W,H,az,elv,st.zoom*lerp(.4,1,e)*lerp(1.12,nar?.85:1,pS),st.f,{cx,cy,fw,fh});
+    const P=FG.cam(W,H,az,elv,st.zoom*lerp(.4,1,e)*lerp(1.12,nar?.85:1,pS)*(nar&&GLS.on?lerp(1.7,1,pS):1),st.f,{cx,cy,fw,fh});
     const t1=performance.now();
-    if(GLS.on)GLH.draw(GLS.S,P,{W,H,dpr:GLH.dpr(),t:now/1000,lit});
+    if(GLS.on){if(GLS.S.board!==(GLS.S.boards||{})[GLS.id])GLH.board(GLS.S,GLS.id);GLH.draw(GLS.S,P,{W,H,dpr:GLH.dpr(),t:now/1000,lit,floor:false})}
     else if(!(FG.id&&GLH.boards()))g.innerHTML=FG.draw(P,{ex:st.ex,lit,t:now/1000,lite:lite||st.zoom<.75,W,H});
     builtAt=performance.now()-t1;
     const R=Math.hypot(W,H),kk=nar?.5:.55,mk=lerp(R,sl.w*kk,pS).toFixed(0)+'px '+lerp(R,sl.h*kk,pS).toFixed(0)+'px at '+cx.toFixed(0)+'px '+cy.toFixed(0)+'px';
@@ -10745,7 +10747,7 @@ function homeMount(root,S,FG,HM_CH){
   /* real 3D board: swaps in when three.js and the models are ready, the SVG board stays if anything fails */
   if(FG.id&&GLH.boards())GLH.ready().then(()=>{
     if(!root.isConnected)return;
-    const S=GLH.shared();GLH.board(S,FG.id);FG=GLH.fig(FG.id);GLS.S=S;GLS.on=true;AGE=0;gl.hidden=false;g.innerHTML='';maskKey='';dirty=true;kick();
+    const S=GLH.shared();GLH.board(S,FG.id);GLS.id=FG.id;FG=GLH.fig(FG.id);GLS.S=S;GLS.on=true;AGE=0;gl.hidden=false;g.innerHTML='';maskKey='';dirty=true;kick();
   }).catch(e=>{GLH.fail();GLS.on=false;gl.hidden=true;dirty=true;AGE=0;kick();try{console.warn('3D board unavailable, using the drawing:',e&&e.message)}catch(_){}});
 }
 
