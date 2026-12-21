@@ -10414,6 +10414,8 @@ function draw(S,P,o){
   }
   const ph=(t%2.4)/2.4;
   for(const a of b.anim){a.sp.material.opacity=.45+.4*Math.sin(ph*Math.PI*2);if(a.m)a.m.emissiveIntensity=.9+.5*Math.sin(ph*Math.PI*2)}
+  /* dimmer on the dark theme so the board does not glare against the page */
+  S.renderer.toneMappingExposure=document.documentElement.dataset.theme==='dark'?.68:1;
   S.renderer.render(S.scene,S.cam);
 }
 let CV=null,SS=null;
@@ -14662,7 +14664,7 @@ const FRAG=`
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D tColor,tDepth;
-uniform vec2 res;uniform float thick,range,thr,ratio;uniform vec3 ink,skyA,skyB;
+uniform vec2 res;uniform float thick,range,thr,ratio,gain,sat;uniform vec3 ink,skyA,skyB;
 float dep(vec2 uv){vec4 t=texture2D(tDepth,uv);return (t.r*255.*256.+t.g*255.)/65535.;}
 void main(){
   vec2 px=thick/res;
@@ -14670,6 +14672,8 @@ void main(){
   float lap=abs(dl+dr+du+dd-4.*d0)*range;
   float e=smoothstep(thr,thr*2.2,lap);
   vec3 col=texture2D(tColor,vUv).rgb;
+  /* models are toned down to sit on the page: less saturated, and much dimmer on the dark theme */
+  col=mix(vec3(dot(col,vec3(.299,.587,.114))),col,sat)*gain;
   if(d0>.9995){
     vec3 s=mix(skyB,skyA,smoothstep(0.,1.,vUv.y));
     col=s;
@@ -14696,7 +14700,7 @@ function pipeline(R,opt={}){
     fragmentShader:`varying float vD;uniform float near,far;void main(){float d=clamp((vD-near)/(far-near),0.,.9990);float v=floor(d*65535.+.5);gl_FragColor=vec4(floor(v/256.)/255.,mod(v,256.)/255.,0.,1.);}`});
   const fq=new TH.Mesh(new TH.PlaneGeometry(2,2),new TH.ShaderMaterial({depthTest:false,depthWrite:false,vertexShader:VERT,fragmentShader:FRAG,
     uniforms:{tColor:{value:null},tDepth:{value:null},res:{value:new TH.Vector2(1,1)},thick:{value:o.thick},range:{value:100},thr:{value:o.thr},ratio:{value:1},
-      ink:{value:new TH.Vector3(...o.ink)},skyA:{value:new TH.Vector3(...o.skyA)},skyB:{value:new TH.Vector3(...o.skyB)}}}));
+      ink:{value:new TH.Vector3(...o.ink)},gain:{value:.93},sat:{value:.82},skyA:{value:new TH.Vector3(...o.skyA)},skyB:{value:new TH.Vector3(...o.skyB)}}}));
   const qs=new TH.Scene();qs.add(fq);const qc=new TH.OrthographicCamera(-1,1,1,-1,0,1);
   const hide=[];
   return {
@@ -14712,7 +14716,7 @@ function pipeline(R,opt={}){
       fq.material.uniforms.tColor.value=rtC.texture;fq.material.uniforms.tDepth.value=rtD.texture;fq.material.uniforms.range.value=cam.far-cam.near;
       R.setRenderTarget(null);R.setClearColor(ca,aa);R.render(qs,qc);R.setRenderTarget(prev);
     },
-    look(dark){const u=fq.material.uniforms;u.skyA.value.set(...(dark?[.06,.1,.088]:[.945,.96,.945]));u.skyB.value.set(...(dark?[.04,.07,.062]:[.87,.9,.87]));u.ink.value.set(...(dark?[.9,.89,.86]:[.2,.19,.22]))},
+    look(dark){const u=fq.material.uniforms;u.skyA.value.set(...(dark?[.06,.1,.088]:[.945,.96,.945]));u.skyB.value.set(...(dark?[.04,.07,.062]:[.87,.9,.87]));u.ink.value.set(...(dark?[.36,.42,.39]:[.2,.19,.22]));u.gain.value=dark?.56:.93;u.sat.value=dark?.7:.82},
     dispose(){rtC&&rtC.dispose();rtD&&rtD.dispose();dmat.dispose();fq.material.dispose();fq.geometry.dispose()}
   };
 }
